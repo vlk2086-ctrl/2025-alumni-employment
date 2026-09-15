@@ -1,20 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Creative Field Employment by Major · 2021–2025</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alumni Outcomes by Major · 2021–2025</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,900&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --black:#0c0c0f;--gold:#c69214;--gold-soft:#e2b64a;--parch:#f7f4ec;
-    --ink:#0c0c0f;--muted:#6b6b70;--line:rgba(12,12,15,.14);--track:#eae5d8;
-    --up:#3f7d5a;--down:#b9432f;--flat:#9a9a9a;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{-webkit-font-smoothing:antialiased}
+  :root{--black:#0c0c0f;--gold:#c69214;--gold-soft:#e2b64a;--parch:#f7f4ec;--ink:#0c0c0f;--muted:#6b6b70;--line:rgba(12,12,15,.14);--track:#eae5d8;--up:#3f7d5a;--down:#b9432f;--flat:#9a9a9a;}
+  *{box-sizing:border-box;margin:0;padding:0}html{-webkit-font-smoothing:antialiased}
   body{font-family:'Archivo',system-ui,sans-serif;background:#e8e4d8;color:var(--ink);line-height:1.45;padding:24px 16px;}
   .wrap{max-width:1120px;margin:0 auto;background:var(--parch);box-shadow:0 24px 60px -20px rgba(8,8,12,.4);}
   .masthead{background:var(--black);color:var(--parch);padding:28px 38px 24px;position:relative;overflow:hidden;}
@@ -23,120 +16,82 @@
   .eyebrow{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-soft);font-weight:600;margin-bottom:11px;}
   .masthead h1{font-family:'Fraunces',serif;font-weight:500;font-size:31px;line-height:1.05;letter-spacing:-.01em;position:relative;z-index:1;}
   .masthead h1 em{font-style:italic;color:var(--gold-soft)}
-
-  /* TABS */
-  .tabbar{display:flex;gap:0;background:var(--black);padding:0 38px;}
-  .tabbtn{appearance:none;background:none;border:none;cursor:pointer;font-family:'Archivo';font-weight:600;font-size:13px;
-    letter-spacing:.02em;color:rgba(247,244,236,.6);padding:13px 20px;border-bottom:3px solid transparent;}
-  .tabbtn:hover{color:var(--parch)}
-  .tabbtn.active{color:var(--gold-soft);border-bottom-color:var(--gold)}
-  .panel{display:none}
-  .panel.active{display:block}
-
-  /* CONTROLS */
-  .controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:16px 38px 10px;}
+  .tabbar{display:flex;background:var(--black);padding:0 38px;}
+  .tabbtn{appearance:none;background:none;border:none;cursor:pointer;font-family:'Archivo';font-weight:600;font-size:13px;letter-spacing:.02em;color:rgba(247,244,236,.6);padding:13px 20px;border-bottom:3px solid transparent;}
+  .tabbtn:hover{color:var(--parch)}.tabbtn.active{color:var(--gold-soft);border-bottom-color:var(--gold)}
+  .panel{display:none}.panel.active{display:block}
+  /* metric selector */
+  .metricrow{display:flex;align-items:center;gap:12px;padding:16px 38px 4px;flex-wrap:wrap}
+  .metriclbl{font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .seg{display:inline-flex;border:1px solid var(--black);border-radius:6px;overflow:hidden}
+  .seg button{appearance:none;background:#fff;border:none;cursor:pointer;font-family:'Archivo';font-size:12.5px;font-weight:600;color:var(--ink);padding:8px 16px;border-right:1px solid var(--line)}
+  .seg button:last-child{border-right:none}
+  .seg button.active{background:var(--black);color:var(--gold-soft)}
+  .controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:10px 38px 10px;}
   .controls input[type=text]{flex:1;min-width:180px;font-family:'Archivo';font-size:13px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:5px;padding:9px 12px;}
   .controls select{font-family:'Archivo';font-size:13px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:5px;padding:9px 12px;cursor:pointer;}
-  .dlbtn{margin-left:auto;display:inline-flex;align-items:center;gap:7px;text-decoration:none;background:var(--black);color:var(--parch);
-    border-radius:5px;padding:9px 14px;font-family:'Archivo';font-size:12.5px;font-weight:600;letter-spacing:.02em;white-space:nowrap;}
+  .dlbtn{margin-left:auto;display:inline-flex;align-items:center;gap:7px;text-decoration:none;background:var(--black);color:var(--parch);border-radius:5px;padding:9px 14px;font-family:'Archivo';font-size:12.5px;font-weight:600;letter-spacing:.02em;white-space:nowrap;}
   .dlbtn:hover{background:var(--gold);color:var(--black)}
   .foot a{color:var(--gold-soft);font-weight:600}
-  .instruction{display:flex;align-items:center;gap:9px;margin:0 38px 12px;background:#fff;border:1px solid rgba(198,146,20,.4);
-    border-left:4px solid var(--gold);border-radius:6px;padding:10px 14px;font-size:12.5px;color:var(--ink);}
-  .instruction b{color:var(--black)}
-  .instruction .ic{font-size:15px}
-
-  /* TABLE */
+  .instruction{display:flex;align-items:center;gap:9px;margin:0 38px 12px;background:#fff;border:1px solid rgba(198,146,20,.4);border-left:4px solid var(--gold);border-radius:6px;padding:10px 14px;font-size:12.5px;color:var(--ink);}
+  .instruction b{color:var(--black)}.instruction .ic{font-size:15px}
   .tablescroll{padding:0 38px 6px;overflow-x:auto}
   table{border-collapse:collapse;width:100%;font-size:13px;min-width:720px}
-  thead th{position:sticky;top:0;background:var(--parch);text-align:center;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;
-    color:var(--muted);font-weight:700;padding:11px 8px;border-bottom:2px solid var(--black);cursor:pointer;white-space:nowrap;user-select:none;}
-  thead th.prog{text-align:left;width:32%}
-  thead th:hover{color:var(--black)}
-  thead th .sar{color:var(--gold);font-size:10px;margin-left:3px}
+  thead th{position:sticky;top:0;background:var(--parch);text-align:center;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:11px 8px;border-bottom:2px solid var(--black);cursor:pointer;white-space:nowrap;user-select:none;}
+  thead th.prog{text-align:left;width:32%}thead th:hover{color:var(--black)}thead th .sar{color:var(--gold);font-size:10px;margin-left:3px}
   tbody td{padding:0;border-bottom:1px solid var(--line);text-align:center}
-  .datarow{cursor:pointer;transition:background .12s}
-  .datarow:hover{background:rgba(198,146,20,.06)}
-  .datarow>td{padding:11px 8px}
+  .datarow{cursor:pointer;transition:background .12s}.datarow:hover{background:rgba(198,146,20,.06)}.datarow>td{padding:11px 8px}
   .prognm{text-align:left;font-weight:600;color:var(--ink);white-space:nowrap}
-  .prognm .chev{display:inline-block;width:13px;color:var(--gold);font-size:10px;transition:transform .15s;transform:rotate(0deg)}
+  .prognm .chev{display:inline-block;width:13px;color:var(--gold);font-size:10px;transition:transform .15s}
   .datarow.open .chev{transform:rotate(90deg)}
-  .pctcell{font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink);border-radius:3px}
-  .dash{color:var(--muted);font-weight:400}
-  .delta{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
-  .delta .a{font-size:11px;margin-right:2px}
-  .up{color:var(--up)} .down{color:var(--down)} .flat{color:var(--flat)} .newc{color:var(--gold)}
-
-  /* expanded detail */
+  .pctcell{font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink);border-radius:3px}.dash{color:var(--muted);font-weight:400}
+  .delta{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}.delta .a{font-size:11px;margin-right:2px}
+  .up{color:var(--up)}.down{color:var(--down)}.flat{color:var(--flat)}.newc{color:var(--gold)}
   .detailrow>td{padding:0;border-bottom:1px solid var(--line);background:#fbfaf6}
   .detail{display:grid;grid-template-columns:1.1fr 1fr;gap:22px;padding:16px 22px 18px;align-items:center}
   .dnl{font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:8px}
-  .ntable{display:flex;gap:6px}
-  .ncell{flex:1;text-align:center;background:#fff;border:1px solid var(--line);border-radius:5px;padding:7px 4px}
-  .ncell .ny{font-size:9.5px;color:var(--muted);font-weight:600}
-  .ncell .nv{font-family:'Fraunces',serif;font-weight:600;font-size:16px;margin-top:2px}
-  .ncell.cur{border-color:var(--gold);background:rgba(198,146,20,.09)}
-  .ncell.cur .nv{color:var(--gold)}
-  .dspark svg{width:100%;height:70px;display:block}
-  .dnote{font-size:11px;color:var(--muted);margin-top:8px;line-height:1.4}
-
-  /* COMPARE TAB */
+  .ntable{display:flex;gap:6px}.ncell{flex:1;text-align:center;background:#fff;border:1px solid var(--line);border-radius:5px;padding:7px 4px}
+  .ncell .ny{font-size:9.5px;color:var(--muted);font-weight:600}.ncell .nv{font-family:'Fraunces',serif;font-weight:600;font-size:16px;margin-top:2px}
+  .ncell.cur{border-color:var(--gold);background:rgba(198,146,20,.09)}.ncell.cur .nv{color:var(--gold)}
+  .dspark svg{width:100%;height:70px;display:block}.dnote{font-size:11px;color:var(--muted);margin-top:8px;line-height:1.4}
   .cmp{display:grid;grid-template-columns:260px 1fr;gap:0}
-  .picker{border-right:1px solid var(--line);padding:16px 18px 20px;max-height:640px;overflow-y:auto}
-  .picker h3{font-family:'Fraunces',serif;font-size:15px;font-weight:600;margin-bottom:4px}
-  .picker .psub{font-size:11.5px;color:var(--muted);margin-bottom:12px}
+  .picker{border-right:1px solid var(--line);padding:16px 18px 20px;max-height:660px;overflow-y:auto}
+  .picker h3{font-family:'Fraunces',serif;font-size:15px;font-weight:600;margin-bottom:4px}.picker .psub{font-size:11.5px;color:var(--muted);margin-bottom:12px}
   .picker input[type=text]{width:100%;font-size:12.5px;padding:8px 10px;border:1px solid var(--line);border-radius:5px;margin-bottom:6px}
   .clearsel{background:none;border:none;color:var(--gold);font-size:11.5px;font-weight:600;cursor:pointer;padding:2px 0;margin-bottom:8px}
-  .opt{display:flex;align-items:center;gap:9px;padding:6px 6px;border-radius:5px;cursor:pointer;font-size:12.5px}
-  .opt:hover{background:rgba(198,146,20,.07)}
-  .opt input{accent-color:var(--gold);width:15px;height:15px;cursor:pointer}
-  .opt .sw{width:10px;height:10px;border-radius:2px;flex-shrink:0;visibility:hidden}
-  .opt.sel .sw{visibility:visible}
-  .opt .on{font-weight:600}
-  .cmpmain{padding:18px 26px 24px;min-width:0}
-  .cmpempty{color:var(--muted);font-size:14px;padding:60px 10px;text-align:center}
+  .opt{display:flex;align-items:center;gap:9px;padding:6px;border-radius:5px;cursor:pointer;font-size:12.5px}.opt:hover{background:rgba(198,146,20,.07)}
+  .opt input{accent-color:var(--gold);width:15px;height:15px;cursor:pointer}.opt .sw{width:10px;height:10px;border-radius:2px;flex-shrink:0;visibility:hidden}.opt.sel .sw{visibility:visible}.opt .on{font-weight:600}
+  .opt.dis{opacity:.4;cursor:not-allowed}
+  .cmpmain{padding:16px 26px 24px;min-width:0}.cmpempty{color:var(--muted);font-size:14px;padding:60px 10px;text-align:center}
   .chartwrap svg{width:100%;height:auto;display:block}
-  .cmplegend{display:flex;flex-wrap:wrap;gap:14px;margin:12px 0 18px}
-  .lgi{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600}
-  .lgi .sw{width:12px;height:12px;border-radius:2px}
-  .cmptable{width:100%;border-collapse:collapse;font-size:12.5px}
-  .cmptable th,.cmptable td{padding:8px 8px;border-bottom:1px solid var(--line);text-align:center;font-variant-numeric:tabular-nums}
-  .cmptable th{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}
-  .cmptable td.nm{text-align:left;font-weight:600}
-  .cmptable td .nsub{display:block;font-size:10px;color:var(--muted);font-weight:400}
-  .cmpbar{display:flex;align-items:center;gap:10px;margin-bottom:14px}
-  .revealbtn{background:var(--black);color:var(--parch);border:none;border-radius:5px;padding:7px 13px;font-family:'Archivo';font-size:12px;font-weight:600;cursor:pointer}
-  .revealbtn.on{background:var(--gold);color:var(--black)}
-
-  .foot{background:var(--black);color:rgba(247,244,236,.62);padding:18px 38px;font-size:11px;line-height:1.6;}
-  .foot .brand{color:var(--gold-soft);font-weight:600;letter-spacing:.05em}
-  .foot .note{margin-top:5px;max-width:900px}
-
-  @media (max-width:720px){
-    body{padding:10px 0}
-    .masthead,.controls,.instruction,.tablescroll,.foot,.tabbar{padding-left:18px;padding-right:18px}
-    .instruction{margin-left:18px;margin-right:18px}
-    .masthead h1{font-size:25px}
-    .cmp{grid-template-columns:1fr}
-    .picker{border-right:none;border-bottom:1px solid var(--line);max-height:300px}
-    .detail{grid-template-columns:1fr}
-  }
+  .cmplegend{display:flex;flex-wrap:wrap;gap:14px;margin:12px 0 18px}.lgi{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600}.lgi .sw{width:12px;height:12px;border-radius:2px}
+  .cmptable{width:100%;border-collapse:collapse;font-size:12.5px}.cmptable th,.cmptable td{padding:8px;border-bottom:1px solid var(--line);text-align:center;font-variant-numeric:tabular-nums}
+  .cmptable th{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}.cmptable td.nm{text-align:left;font-weight:600}.cmptable td .nsub{display:block;font-size:10px;color:var(--muted);font-weight:400}
+  .cmpbar{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+  .revealbtn{background:var(--black);color:var(--parch);border:none;border-radius:5px;padding:7px 13px;font-family:'Archivo';font-size:12px;font-weight:600;cursor:pointer}.revealbtn.on{background:var(--gold);color:var(--black)}
+  .foot{background:var(--black);color:rgba(247,244,236,.62);padding:18px 38px;font-size:11px;line-height:1.6;}.foot .brand{color:var(--gold-soft);font-weight:600;letter-spacing:.05em}.foot .note{margin-top:5px;max-width:920px}
+  @media (max-width:720px){body{padding:10px 0}.masthead,.controls,.instruction,.tablescroll,.foot,.tabbar,.metricrow{padding-left:18px;padding-right:18px}.instruction{margin-left:18px;margin-right:18px}.masthead h1{font-size:25px}.cmp{grid-template-columns:1fr}.picker{border-right:none;border-bottom:1px solid var(--line);max-height:300px}.detail{grid-template-columns:1fr}.dlbtn{margin-left:0}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="masthead">
     <div class="eyebrow">12-Month Alumni Employment Study · Year over Year</div>
-    <h1>Creative Field Employment by Major, <em>2021&ndash;2025</em></h1>
+    <h1>Alumni Outcomes by Major, <em>2021&ndash;2025</em></h1>
   </header>
-
   <div class="tabbar">
     <button class="tabbtn active" data-tab="table">Program table</button>
     <button class="tabbtn" data-tab="compare">Compare programs</button>
   </div>
 
-  <!-- TABLE PANEL -->
   <section class="panel active" id="panel-table">
+    <div class="metricrow">
+      <span class="metriclbl">Metric</span>
+      <div class="seg" id="tmetric">
+        <button data-m="cf" class="active">Creative field</button>
+        <button data-m="emp">Employed / further ed</button>
+      </div>
+    </div>
     <div class="controls">
       <input id="search" type="text" placeholder="Search a program…">
       <select id="tsort">
@@ -148,30 +103,22 @@
         <option value="five:-1">Sort: biggest 5-year gain</option>
         <option value="five:1">Sort: biggest 5-year drop</option>
       </select>
-      <a class="dlbtn" href="data/YOY_2021-2025.xlsx" download>⬇ Download data (Excel)</a>
+      <a class="dlbtn" id="dlbtn" href="data/YOY_2021-2025.xlsx" download>⬇ Download data (Excel)</a>
     </div>
-    <div class="instruction">
-      <span class="ic">👆</span>
-      <span><b>Click any program row</b> to reveal its student counts (N) and a 5-year trend line. Click a column heading to sort by that year or trend.</span>
-    </div>
-    <div class="tablescroll">
-      <table id="tbl">
-        <thead><tr id="headrow"></tr></thead>
-        <tbody id="tbody"></tbody>
-      </table>
-    </div>
+    <div class="instruction"><span class="ic">👆</span><span><b>Click any program row</b> to reveal its student counts (N) and a 5-year trend line. Click a column heading to sort, or switch the metric above.</span></div>
+    <div class="tablescroll"><table id="tbl"><thead><tr id="headrow"></tr></thead><tbody id="tbody"></tbody></table></div>
   </section>
 
-  <!-- COMPARE PANEL -->
   <section class="panel" id="panel-compare">
-    <div class="instruction">
-      <span class="ic">📈</span>
-      <span><b>Select programs</b> from the list to overlay their five-year trends on the chart and compare them side by side. Use the button on the right to reveal student counts (N).</span>
-    </div>
+    <div class="instruction"><span class="ic">📈</span><span><b>Select programs</b> to overlay their five-year trends. Pick the metric and reveal student counts (N) with the controls on the right.</span></div>
     <div class="cmp">
       <div class="picker">
-        <h3>Programs</h3>
-        <div class="psub">Check any to compare</div>
+        <h3>Programs</h3><div class="psub">Check any to compare</div>
+        <div class="metriclbl" style="margin-bottom:6px">Metric</div>
+        <div class="seg" id="cmetric" style="margin-bottom:12px">
+          <button data-m="cf" class="active">Creative</button>
+          <button data-m="emp">Emp / FE</button>
+        </div>
         <input id="cmpsearch" type="text" placeholder="Filter list…">
         <button class="clearsel" id="clearsel">Clear selection</button>
         <div id="optlist"></div>
@@ -182,150 +129,133 @@
 
   <footer class="foot">
     <span class="brand">SCAD · Curriculum &amp; Assessment</span>
-    <div class="note">N = graduates employed, not pursuing further education, working in a creative field. 2023 forward reflects U.S. Department of Education guidelines removing internships and continued pre-graduation employment, so comparisons across that boundary reflect that methodology change.</div>
-    <div class="note">Source data: <a href="data/YOY_2021-2025.xlsx" download>YOY_2021-2025.xlsx</a></div>
+    <div class="note"><b>Creative field</b>: graduates employed in a creative or related field. <b>Employed / further ed</b>: graduates employed and/or pursuing further education (the positive-outcome rate). N is the student count behind each percentage.</div>
+    <div class="note">2023 forward reflects U.S. Department of Education guidelines removing internships and continued pre-graduation employment; comparisons across that boundary reflect that change. (2021–2022 counts are 10-month; 2023 forward are 12-month.)</div>
+    <div class="note">Source data: <a href="data/YOY_2021-2025.xlsx" download>Creative field (xlsx)</a> · <a href="data/EMP_FE_YOY_2021-2025.xlsx" download>Employed / further ed (xlsx)</a></div>
   </footer>
 </div>
 
 <script>
-const DATA={"years":[2021,2022,2023,2024,2025],"rows":[{"major":"Accessory Design","pct":[1.0,1.0,1.0,1.0,0.6666666666666666],"n":[7.0,10.0,8.0,9.0,4.0]},{"major":"Acting","pct":[0.8076923076923077,0.7368421052631579,0.9090909090909091,0.69047619,0.7666666666666667],"n":[21.0,42.0,40.0,29.0,23.0]},{"major":"Advertising","pct":[0.9855072463768116,0.98,0.9772727272727273,0.975,1.0],"n":[68.0,49.0,43.0,39.0,35.0]},{"major":"Animation","pct":[0.9153439153439153,0.8472906403940886,0.7814569536423841,0.790849673,0.8654970760233918],"n":[173.0,172.0,118.0,121.0,148.0]},{"major":"Architecture","pct":[0.868421052631579,0.9565217391304348,0.9473684210526315,0.975609756,1.0],"n":[33.0,44.0,36.0,40.0,40.0]},{"major":"Art History","pct":[1.0,1.0,0.7272727272727273,0.8,1.0],"n":[4.0,8.0,8.0,4.0,6.0]},{"major":"Business of Beauty & Fragrance","pct":[1.0,0.9411764705882353,0.875,0.947368421,0.92],"n":[8.0,16.0,14.0,18.0,23.0]},{"major":"Cinematography","pct":[null,null,null,null,1.0],"n":[null,null,null,null,1.0]},{"major":"Creative Business Leadership","pct":[0.8888888888888888,1.0,1.0,1.0,1.0],"n":[8.0,9.0,8.0,11.0,12.0]},{"major":"Design for Sustainability","pct":[1.0,1.0,1.0,0.9,1.0],"n":[1.0,8.0,8.0,9.0,4.0]},{"major":"Design Management","pct":[1.0,1.0,1.0,1.0,1.0],"n":[17.0,9.0,16.0,2.0,8.0]},{"major":"Dramatic Writing","pct":[0.7058823529411765,0.8260869565217391,0.88,0.777777778,0.7272727272727273],"n":[12.0,19.0,22.0,14.0,8.0]},{"major":"Editing","pct":[null,null,null,null,1.0],"n":[null,null,null,null,1.0]},{"major":"Equestrian Studies","pct":[1.0,0.6666666666666666,1.0,1.0,1.0],"n":[8.0,4.0,4.0,5.0,1.0]},{"major":"Fashion","pct":[0.8623853211009175,0.9204545454545454,0.8382352941176471,0.952380952,0.9466666666666667],"n":[94.0,81.0,57.0,80.0,71.0]},{"major":"Fashion Marketing & Management","pct":[0.7407407407407407,0.8936170212765957,0.8421052631578947,0.944444444,1.0],"n":[40.0,42.0,32.0,34.0,30.0]},{"major":"Fibers","pct":[0.8214285714285714,0.896551724137931,0.9655172413793104,0.923076923,0.9629629629629629],"n":[23.0,26.0,28.0,12.0,26.0]},{"major":"Film and Television","pct":[0.9202898550724637,0.9274193548387096,0.9207920792079208,0.892857143,0.9339622641509434],"n":[127.0,115.0,93.0,100.0,99.0]},{"major":"Furniture Design","pct":[1.0,1.0,1.0,1.0,1.0],"n":[11.0,7.0,4.0,8.0,10.0]},{"major":"Game Development (Undergrad only)","pct":[null,null,null,0.611111111,0.896551724137931],"n":[null,null,null,11.0,26.0]},{"major":"Graphic Design","pct":[0.96,0.9895833333333334,0.9787234042553191,0.96,0.961038961038961],"n":[72.0,95.0,92.0,72.0,74.0]},{"major":"Illustration","pct":[0.9333333333333333,0.8495575221238938,0.9,0.919642857,0.8020833333333334],"n":[98.0,96.0,63.0,103.0,77.0]},{"major":"Immersive Reality","pct":[1.0,1.0,1.0,1.0,1.0],"n":[2.0,2.0,6.0,3.0,5.0]},{"major":"Industrial Design","pct":[0.9803921568627451,0.9622641509433962,0.9772727272727273,0.931034483,0.9459459459459459],"n":[50.0,51.0,43.0,27.0,35.0]},{"major":"Interactive Design and Game Development","pct":[0.8115942028985508,0.9074074074074074,0.9512195121951219,1.0,1.0],"n":[56.0,49.0,39.0,17.0,16.0]},{"major":"Interior Design","pct":[0.9682539682539683,0.9701492537313433,0.9852941176470589,0.985507246,0.9206349206349206],"n":[61.0,65.0,67.0,68.0,58.0]},{"major":"Jewelry","pct":[0.9411764705882353,0.8571428571428571,1.0,1.0,0.9444444444444444],"n":[16.0,6.0,4.0,14.0,17.0]},{"major":"Luxury & Brand Management","pct":[0.75,0.875,0.8947368421052632,1.0,0.9285714285714286],"n":[18.0,14.0,17.0,24.0,13.0]},{"major":"Motion Media Design","pct":[0.9642857142857143,1.0,1.0,0.935483871,1.0],"n":[27.0,34.0,24.0,29.0,16.0]},{"major":"Painting","pct":[0.8947368421052632,1.0,0.9,1.0,0.9259259259259259],"n":[17.0,28.0,18.0,14.0,25.0]},{"major":"Photography","pct":[0.9365079365079365,0.8490566037735849,0.9166666666666666,0.857142857,0.9375],"n":[59.0,45.0,33.0,36.0,30.0]},{"major":"Production Design","pct":[0.8108108108108109,0.9714285714285714,0.975,0.909090909,0.9574468085106383],"n":[30.0,34.0,39.0,30.0,45.0]},{"major":"Sequential Art","pct":[0.88,0.8524590163934426,0.7435897435897436,0.725490196,0.782608695652174],"n":[44.0,52.0,29.0,37.0,36.0]},{"major":"Service Design","pct":[1.0,1.0,1.0,1.0,0.8888888888888888],"n":[7.0,10.0,9.0,8.0,8.0]},{"major":"Social Strategy and Management","pct":[1.0,1.0,1.0,1.0,1.0],"n":[3.0,8.0,8.0,15.0,9.0]},{"major":"Sound Design","pct":[1.0,0.8571428571428571,0.8823529411764706,0.923076923,0.92],"n":[24.0,18.0,15.0,12.0,23.0]},{"major":"Themed Entertainment Design","pct":[1.0,1.0,0.8181818181818182,1.0,1.0],"n":[6.0,7.0,9.0,7.0,8.0]},{"major":"User Experience (UX) Design","pct":[0.9473684210526315,1.0,1.0,1.0,1.0],"n":[36.0,32.0,24.0,15.0,14.0]},{"major":"Visual Effects","pct":[0.926829268292683,0.96875,0.875,0.944444444,0.9473684210526315],"n":[38.0,31.0,21.0,17.0,18.0]},{"major":"Writing","pct":[0.92,0.9333333333333333,1.0,0.625,0.8333333333333334],"n":[23.0,14.0,14.0,5.0,15.0]}]}, YEARS=DATA.years, ROWS=DATA.rows, EPS=0.005;
-const COLORS=['#c69214','#0d2745','#b9432f','#3f7d5a','#6b4e8a','#2f7d8a','#a8631b','#7a8b3f','#a03a5f','#4a5a6a','#8a6d1b','#356152'];
+const DATA={"years":[2021,2022,2023,2024,2025],"metrics":{"cf":{"label":"Creative field","short":"Creative field","nlabel":"Students in a creative field (N)","cell":"creative field"},"emp":{"label":"Employed / further ed","short":"Employed / further ed","nlabel":"Students employed or in further ed (N)","cell":"employed / further ed"}},"rows":[{"major":"Accessory Design","emp":{"pct":[1.0,1.0,1.0,1.0,1.0],"n":[7.0,10.0,8.0,10.0,6.0]},"cf":{"pct":[1.0,1.0,1.0,1.0,0.6666666666666666],"n":[7.0,10.0,8.0,9.0,4.0]}},{"major":"Acting","emp":{"pct":[0.9333333333333333,1.0,1.0,1.0,1.0],"n":[28.0,59.0,47.0,46.0,33.0]},"cf":{"pct":[0.8076923076923077,0.7368421052631579,0.9090909090909091,0.69047619,0.7666666666666667],"n":[21.0,42.0,40.0,29.0,23.0]}},{"major":"Advertising","emp":{"pct":[1.0,1.0,1.0,1.0,1.0],"n":[74.0,51.0,47.0,43.0,45.0]},"cf":{"pct":[0.9855072463768116,0.98,0.9772727272727273,0.975,1.0],"n":[68.0,49.0,43.0,39.0,35.0]}},{"major":"Animation","emp":{"pct":[0.9727272727272728,0.9872881355932204,0.9836065573770492,0.9685863874345549,0.9692307692307692],"n":[214.0,233.0,180.0,185.0,189.0]},"cf":{"pct":[0.9153439153439153,0.8472906403940886,0.7814569536423841,0.790849673,0.8654970760233918],"n":[173.0,172.0,118.0,121.0,148.0]}},{"major":"Architecture","emp":{"pct":[1.0,1.0,1.0,1.0,1.0],"n":[54.0,69.0,62.0,55.0,53.0]},"cf":{"pct":[0.868421052631579,0.9565217391304348,0.9473684210526315,0.975609756,1.0],"n":[33.0,44.0,36.0,40.0,40.0]}},{"major":"Art History","emp":{"pct":[0.8571428571428571,0.9090909090909091,0.9285714285714286,0.875,1.0],"n":[6.0,10.0,13.0,7.0,7.0]},"cf":{"pct":[1.0,1.0,0.7272727272727273,0.8,1.0],"n":[4.0,8.0,8.0,4.0,6.0]}},{"major":"Business of Beauty & Fragrance","emp":{"pct":[1.0,1.0,1.0,1.0,1.0],"n":[8.0,17.0,17.0,20.0,27.0]},"cf":{"pct":[1.0,0.9411764705882353,0.875,0.947368421,0.92],"n":[8.0,16.0,14.0,18.0,23.0]}},{"major":"Cinematography","emp":{"pct":[null,null,null,null,1.0],"n":[null,null,null,null,1.0]},"cf":{"pct":[null,null,null,null,1.0],"n":[null,null,null,null,1.0]}},{"major":"Creative Business Leadership","emp":{"pct":[1.0,1.0,1.0,1.0,1.0],"n":[9.0,10.0,8.0,11.0,13.0]},"cf":{"pct":[0.8888888888888888,1.0,1.0,1.0,1.0],"n":[8.0,9.0,8.0,11.0,12.0]}},{"major":"Design for Sustainability","emp":{"pct":[1.0,1.0,1.0,1.0,1.0],"n":[1.0,8.0,8.0,10.0,4.0]},"cf":{"pct":[1.0,1.0,1.0,0.9,1.0],"n":[1.0,8.0,8.0,9.0,4.0]}},{"major":"Design Management","emp":{"pct":[1.0,1.0,1.0,1.0,1.0],"n":[17.0,10.0,16.0,2.0,9.0]},"cf":{"pct":[1.0,1.0,1.0,1.0,1.0],"n":[17.0,9.0,16.0,2.0,8.0]}},{"major":"Dramatic Writing","emp":{"pct":[1.0,1.0,0.9259259259259259,1.0,1.0],"n":[17.0,28.0,25.0,19.0,13.0]},"cf":{"pct":[0.7058823529411765,0.8260869565217391,0.88,0.777777778,0.7272727272727273],"n":[12.0,19.0,22.0,14.0,8.0]}},{"major":"Editing","emp":{"pct":[null,null,null,null,1.0],"n":[null,null,null,null,1.0]},"cf":{"pct":[null,null,null,null,1.0],"n":[null,null,null,null,1.0]}},{"major":"Equestrian Studies","emp":{"pct":[1.0,1.0,1.0,1.0,1.0],"n":[9.0,9.0,4.0,5.0,2.0]},"cf":{"pct":[1.0,0.6666666666666666,1.0,1.0,1.0],"n":[8.0,4.0,4.0,5.0,1.0]}},{"major":"Fashion","emp":{"pct":[1.0,1.0,1.0,0.9900990099009901,0.9770114942528736],"n":[121.0,104.0,83.0,100.0,85.0]},"cf":{"pct":[0.8623853211009175,0.9204545454545454,0.8382352941176471,0.952380952,0.9466666666666667],"n":[94.0,81.0,57.0,80.0,71.0]}},{"major":"Fashion Marketing & Management","emp":{"pct":[0.9827586206896551,1.0,0.9772727272727273,1.0,1.0],"n":[57.0,57.0,43.0,39.0,38.0]},"cf":{"pct":[0.7407407407407407,0.8936170212765957,0.8421052631578947,0.944444444,1.0],"n":[40.0,42.0,32.0,34.0,30.0]}},{"major":"Fibers","emp":{"pct":[0.967741935483871,1.0,1.0,1.0,1.0],"n":[30.0,32.0,30.0,14.0,29.0]},"cf":{"pct":[0.8214285714285714,0.896551724137931,0.9655172413793104,0.923076923,0.9629629629629629],"n":[23.0,26.0,28.0,12.0,26.0]}},{"major":"Film and Television","emp":{"pct":[1.0,0.9921875,0.9823008849557522,0.9841269841269841,0.991304347826087],"n":[143.0,127.0,111.0,124.0,114.0]},"cf":{"pct":[0.9202898550724637,0.9274193548387096,0.9207920792079208,0.892857143,0.9339622641509434],"n":[127.0,115.0,93.0,100.0,99.0]}},{"major":"Furniture Design","emp":{"pct":[0.9230769230769231,1.0,1.0,1.0,0.9090909090909091],"n":[12.0,7.0,4.0,10.0,10.0]},"cf":{"pct":[1.0,1.0,1.0,1.0,1.0],"n":[11.0,7.0,4.0,8.0,10.0]}},{"major":"Game Development (Undergrad only)","emp":{"pct":[null,null,null,0.88,0.9459459459459459],"n":[null,null,null,22.0,35.0]},"cf":{"pct":[null,null,null,0.611111111,0.896551724137931],"n":[null,null,null,11.0,26.0]}},{"major":"Graphic Design","emp":{"pct":[1.0,1.0,0.9811320754716981,1.0,1.0],"n":[80.0,104.0,104.0,84.0,85.0]},"cf":{"pct":[0.96,0.9895833333333334,0.9787234042553191,0.96,0.961038961038961],"n":[72.0,95.0,92.0,72.0,74.0]}},{"major":"Illustration","emp":{"pct":[0.990990990990991,1.0,0.9625,0.9765625,1.0],"n":[110.0,120.0,77.0,125.0,101.0]},"cf":{"pct":[0.9333333333333333,0.8495575221238938,0.9,0.919642857,0.8020833333333334],"n":[98.0,96.0,63.0,103.0,77.0]}},{"major":"Immersive Reality","emp":{"pct":[1.0,1.0,1.0,1.0,1.0],"n":[2.0,3.0,6.0,5.0,5.0]},"cf":{"pct":[1.0,1.0,1.0,1.0,1.0],"n":[2.0,2.0,6.0,3.0,5.0]}},{"major":"Industrial Design","emp":{"pct":[0.9827586206896551,1.0,1.0,1.0,1.0],"n":[57.0,56.0,54.0,32.0,40.0]},"cf":{"pct":[0.9803921568627451,0.9622641509433962,0.9772727272727273,0.931034483,0.9459459459459459],"n":[50.0,51.0,43.0,27.0,35.0]}},{"major":"Interactive Design & Game Development","emp":{"pct":[0.9733333333333334,0.9836065573770492,0.98,1.0,0.9411764705882353],"n":[73.0,60.0,49.0,18.0,16.0]},"cf":{"pct":[0.8115942028985508,0.9074074074074074,0.9512195121951219,1.0,1.0],"n":[56.0,49.0,39.0,17.0,16.0]}},{"major":"Interior Design","emp":{"pct":[1.0,1.0,0.9875,1.0,0.9861111111111112],"n":[68.0,75.0,79.0,80.0,71.0]},"cf":{"pct":[0.9682539682539683,0.9701492537313433,0.9852941176470589,0.985507246,0.9206349206349206],"n":[61.0,65.0,67.0,68.0,58.0]}},{"major":"Jewelry","emp":{"pct":[1.0,1.0,1.0,1.0,1.0],"n":[22.0,9.0,6.0,16.0,19.0]},"cf":{"pct":[0.9411764705882353,0.8571428571428571,1.0,1.0,0.9444444444444444],"n":[16.0,6.0,4.0,14.0,17.0]}},{"major":"Luxury & Fashion Management","emp":{"pct":[1.0,1.0,1.0,1.0,1.0],"n":[24.0,16.0,19.0,24.0,15.0]},"cf":{"pct":[0.75,0.875,0.8947368421052632,1.0,0.9285714285714286],"n":[18.0,14.0,17.0,24.0,13.0]}},{"major":"Motion Media Design","emp":{"pct":[1.0,1.0,1.0,1.0,1.0],"n":[30.0,36.0,26.0,32.0,17.0]},"cf":{"pct":[0.9642857142857143,1.0,1.0,0.935483871,1.0],"n":[27.0,34.0,24.0,29.0,16.0]}},{"major":"Painting","emp":{"pct":[1.0,1.0,1.0,0.9444444444444444,1.0],"n":[24.0,31.0,25.0,17.0,33.0]},"cf":{"pct":[0.8947368421052632,1.0,0.9,1.0,0.9259259259259259],"n":[17.0,28.0,18.0,14.0,25.0]}},{"major":"Photography","emp":{"pct":[1.0,0.967741935483871,1.0,1.0,1.0],"n":[68.0,60.0,39.0,45.0,35.0]},"cf":{"pct":[0.9365079365079365,0.8490566037735849,0.9166666666666666,0.857142857,0.9375],"n":[59.0,45.0,33.0,36.0,30.0]}},{"major":"Preservation Design","emp":{"pct":[1.0,1.0,1.0,1.0,1.0],"n":[9.0,7.0,3.0,6.0,1.0]},"cf":null},{"major":"Production Design","emp":{"pct":[0.9787234042553191,1.0,1.0,1.0,0.9803921568627451],"n":[46.0,40.0,44.0,35.0,50.0]},"cf":{"pct":[0.8108108108108109,0.9714285714285714,0.975,0.909090909,0.9574468085106383],"n":[30.0,34.0,39.0,30.0,45.0]}},{"major":"Sequential Art","emp":{"pct":[0.9298245614035088,0.9726027397260274,0.9787234042553191,0.9642857142857143,0.9814814814814815],"n":[53.0,71.0,46.0,54.0,53.0]},"cf":{"pct":[0.88,0.8524590163934426,0.7435897435897436,0.725490196,0.782608695652174],"n":[44.0,52.0,29.0,37.0,36.0]}},{"major":"Service Design","emp":{"pct":[1.0,1.0,1.0,1.0,1.0],"n":[8.0,10.0,10.0,9.0,9.0]},"cf":{"pct":[1.0,1.0,1.0,1.0,0.8888888888888888],"n":[7.0,10.0,9.0,8.0,8.0]}},{"major":"Social Strategy and Management","emp":{"pct":[1.0,1.0,1.0,1.0,1.0],"n":[3.0,9.0,8.0,15.0,9.0]},"cf":{"pct":[1.0,1.0,1.0,1.0,1.0],"n":[3.0,8.0,8.0,15.0,9.0]}},{"major":"Sound Design","emp":{"pct":[1.0,1.0,1.0,0.9444444444444444,1.0],"n":[25.0,23.0,21.0,17.0,28.0]},"cf":{"pct":[1.0,0.8571428571428571,0.8823529411764706,0.923076923,0.92],"n":[24.0,18.0,15.0,12.0,23.0]}},{"major":"Themed Entertainment Design","emp":{"pct":[1.0,1.0,0.9166666666666666,1.0,1.0],"n":[6.0,8.0,11.0,7.0,8.0]},"cf":{"pct":[1.0,1.0,0.8181818181818182,1.0,1.0],"n":[6.0,7.0,9.0,7.0,8.0]}},{"major":"User Experience (UX) Design","emp":{"pct":[1.0,1.0,1.0,1.0,0.9375],"n":[38.0,37.0,29.0,15.0,15.0]},"cf":{"pct":[0.9473684210526315,1.0,1.0,1.0,1.0],"n":[36.0,32.0,24.0,15.0,14.0]}},{"major":"Visual Effects","emp":{"pct":[0.9347826086956522,1.0,0.9259259259259259,0.9545454545454546,0.9090909090909091],"n":[43.0,32.0,25.0,21.0,20.0]},"cf":{"pct":[0.926829268292683,0.96875,0.875,0.944444444,0.9473684210526315],"n":[38.0,31.0,21.0,17.0,18.0]}},{"major":"Writing","emp":{"pct":[1.0,1.0,1.0,1.0,1.0],"n":[27.0,19.0,15.0,10.0,18.0]},"cf":{"pct":[0.92,0.9333333333333333,1.0,0.625,0.8333333333333334],"n":[23.0,14.0,14.0,5.0,15.0]}}]}, YEARS=DATA.years, ROWS=DATA.rows, META=DATA.metrics;
+const DLFILE={cf:"data/YOY_2021-2025.xlsx",emp:"data/EMP_FE_YOY_2021-2025.xlsx"};
 const rp=v=>v==null?null:Math.round(v*100);
 const idlt=(a,b)=>(a==null||b==null)?null:rp(b)-rp(a);
 const dir=(a,b)=>{const x=idlt(a,b);return x==null?'na':(x>0?'up':x<0?'down':'flat');};
 const arw=d=>d==='up'?'▲':d==='down'?'▼':d==='flat'?'▬':'◆';
 const ppt=(a,b)=>{const x=idlt(a,b);return x==null?'New':(x>0?'+'+x:''+x)+'pp';};
 const shade=v=>v==null?'transparent':'rgba(198,146,20,'+(0.06+v*0.34).toFixed(3)+')';
+const has=(r,m)=>r[m]&&r[m].pct[4]!=null;
 
-/* ---------- TABS ---------- */
 document.querySelectorAll('.tabbtn').forEach(b=>b.addEventListener('click',()=>{
   document.querySelectorAll('.tabbtn').forEach(x=>x.classList.remove('active'));
   document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
-  b.classList.add('active');
-  document.getElementById('panel-'+b.dataset.tab).classList.add('active');
+  b.classList.add('active');document.getElementById('panel-'+b.dataset.tab).classList.add('active');
 }));
 
-/* ---------- TABLE ---------- */
-let sortKey='y4', sortDir=-1;
+/* metric selectors */
+let tmetric='cf', cmetric='cf';
+document.querySelectorAll('#tmetric button').forEach(b=>b.addEventListener('click',()=>{
+  tmetric=b.dataset.m;document.querySelectorAll('#tmetric button').forEach(x=>x.classList.toggle('active',x===b));
+  document.getElementById('dlbtn').setAttribute('href',DLFILE[tmetric]);
+  renderTable();
+}));
+document.querySelectorAll('#cmetric button').forEach(b=>b.addEventListener('click',()=>{
+  cmetric=b.dataset.m;document.querySelectorAll('#cmetric button').forEach(x=>x.classList.toggle('active',x===b));
+  buildOpts();renderCompare();
+}));
+
+/* TABLE */
+let sortKey='y4',sortDir=-1;
 const HEAD=[{k:'name',t:'Program',cls:'prog'},{k:'y0',t:"'21"},{k:'y1',t:"'22"},{k:'y2',t:"'23"},{k:'y3',t:"'24"},{k:'y4',t:"'25"},{k:'yoy',t:'Since 2024'},{k:'five',t:'5-year'}];
 function headrow(){
-  document.getElementById('headrow').innerHTML=HEAD.map(h=>{
-    const act=h.k===sortKey?('<span class="sar">'+(sortDir<0?'▼':'▲')+'</span>'):'';
-    return '<th class="'+(h.cls||'')+'" data-k="'+h.k+'">'+h.t+act+'</th>';
-  }).join('');
-  document.querySelectorAll('#headrow th').forEach(th=>th.addEventListener('click',()=>{
-    const k=th.dataset.k;
-    if(sortKey===k) sortDir*=-1; else {sortKey=k; sortDir=(k==='name')?1:-1;}
-    renderTable();
-  }));
+  document.getElementById('headrow').innerHTML=HEAD.map(h=>('<th class="'+(h.cls||'')+'" data-k="'+h.k+'">'+h.t+(h.k===sortKey?'<span class="sar">'+(sortDir<0?'▼':'▲')+'</span>':'')+'</th>')).join('');
+  document.querySelectorAll('#headrow th').forEach(th=>th.addEventListener('click',()=>{const k=th.dataset.k;if(sortKey===k)sortDir*=-1;else{sortKey=k;sortDir=(k==='name')?1:-1;}renderTable();}));
 }
-function val(r,k){
-  if(k==='name') return r.major.toLowerCase();
-  if(k==='yoy') return r.pct[3]==null?null:idlt(r.pct[3],r.pct[4]);
-  if(k==='five') return r.pct[0]==null?null:idlt(r.pct[0],r.pct[4]);
-  const i=+k[1]; return r.pct[i]==null?null:r.pct[i];
-}
+function val(r,k,m){const p=r[m].pct;
+  if(k==='name')return r.major.toLowerCase();
+  if(k==='yoy')return p[3]==null?null:idlt(p[3],p[4]);
+  if(k==='five')return p[0]==null?null:idlt(p[0],p[4]);
+  const i=+k[1];return p[i]==null?null:p[i];}
 function sparkSVG(pct,w,h){
-  const pts=pct.map((v,i)=>({x:i/(pct.length-1)*w, y:v==null?null:(1-v)*(h-10)+5, v}));
-  let d='',prev=false;
-  pts.forEach(p=>{if(p.y==null){prev=false;return;} d+=(prev?'L':'M')+p.x.toFixed(1)+' '+p.y.toFixed(1)+' ';prev=true;});
+  const pts=pct.map((v,i)=>({x:i/(pct.length-1)*w,y:v==null?null:(1-v)*(h-10)+5,v}));
+  let d='',prev=false;pts.forEach(p=>{if(p.y==null){prev=false;return;}d+=(prev?'L':'M')+p.x.toFixed(1)+' '+p.y.toFixed(1)+' ';prev=true;});
   const dots=pts.map((p,i)=>p.y==null?'':'<circle cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="'+(i===4?4:3)+'" fill="'+(i===4?'#c69214':'#efe7d5')+'" stroke="#c69214" stroke-width="'+(i===4?0:1.3)+'"/>').join('');
   const lbl=pts.map((p,i)=>p.y==null?'':'<text x="'+p.x.toFixed(1)+'" y="'+(h-1)+'" text-anchor="middle" font-size="8" fill="#6b6b70">\u2019'+String(YEARS[i]).slice(2)+'</text>').join('');
-  return '<svg viewBox="0 0 '+w+' '+(h+6)+'"><path d="'+d+'" fill="none" stroke="#c69214" stroke-width="2"/>'+dots+lbl+'</svg>';
-}
-function detail(r){
-  const nc=YEARS.map((y,i)=>'<div class="ncell '+(i===4?'cur':'')+'"><div class="ny">\u2019'+String(y).slice(2)+'</div><div class="nv">'+(r.n[i]==null?'\u2014':r.n[i])+'</div></div>').join('');
-  return '<div class="detail"><div><div class="dnl">Students in creative field (N) by year</div><div class="ntable">'+nc+'</div>'+
-    '<div class="dnote">% shown above = graduates in a creative field among those eligible. N is the count behind each percentage.</div></div>'+
-    '<div><div class="dnl">Five-year trend</div><div class="dspark">'+sparkSVG(r.pct,260,66)+'</div></div></div>';
-}
+  return '<svg viewBox="0 0 '+w+' '+(h+6)+'"><path d="'+d+'" fill="none" stroke="#c69214" stroke-width="2"/>'+dots+lbl+'</svg>';}
+function detail(r,m){const md=r[m];
+  const nc=YEARS.map((y,i)=>'<div class="ncell '+(i===4?'cur':'')+'"><div class="ny">\u2019'+String(y).slice(2)+'</div><div class="nv">'+(md.n[i]==null?'\u2014':md.n[i])+'</div></div>').join('');
+  return '<div class="detail"><div><div class="dnl">'+META[m].nlabel+' by year</div><div class="ntable">'+nc+'</div>'+
+    '<div class="dnote">% above = graduates in '+META[m].cell+' among those eligible. N is the count behind each percentage.</div></div>'+
+    '<div><div class="dnl">Five-year trend</div><div class="dspark">'+sparkSVG(md.pct,260,66)+'</div></div></div>';}
 function renderTable(){
   headrow();
-  const _s=document.getElementById('tsort'); const _o=sortKey+':'+sortDir; if([..._s.options].some(o=>o.value===_o)) _s.value=_o;
+  const _s=document.getElementById('tsort'),_o=sortKey+':'+sortDir;if([..._s.options].some(o=>o.value===_o))_s.value=_o;
   const q=document.getElementById('search').value.trim().toLowerCase();
-  let rows=ROWS.filter(r=>r.major.toLowerCase().includes(q));
-  rows.sort((a,b)=>{const x=val(a,sortKey),y=val(b,sortKey);
-    if(x==null&&y==null)return 0; if(x==null)return 1; if(y==null)return -1;
-    return x<y?-1*sortDir:x>y?1*sortDir:0;});
+  let rows=ROWS.filter(r=>has(r,tmetric)&&r.major.toLowerCase().includes(q));
+  rows.sort((a,b)=>{const x=val(a,sortKey,tmetric),y=val(b,sortKey,tmetric);if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return -1;return x<y?-1*sortDir:x>y?1*sortDir:0;});
   const tb=document.getElementById('tbody');
-  tb.innerHTML=rows.map((r,idx)=>{
-    const cells=r.pct.map(v=>'<td class="pctcell" style="background:'+shade(v)+'">'+(v==null?'<span class="dash">\u2014</span>':rp(v)+'%')+'</td>').join('');
-    const yd=dir(r.pct[3],r.pct[4]),fd=dir(r.pct[0],r.pct[4]);
-    const ycl=r.pct[3]==null?'newc':yd, fcl=r.pct[0]==null?'newc':fd;
-    return '<tr class="datarow" data-i="'+idx+'">'+
-      '<td class="prognm"><span class="chev">\u25B6</span> '+r.major+'</td>'+cells+
-      '<td class="delta '+ycl+'"><span class="a">'+arw(r.pct[3]==null?'na':yd)+'</span>'+ppt(r.pct[3],r.pct[4])+'</td>'+
-      '<td class="delta '+fcl+'"><span class="a">'+arw(r.pct[0]==null?'na':fd)+'</span>'+ppt(r.pct[0],r.pct[4])+'</td></tr>'+
-      '<tr class="detailrow" data-d="'+idx+'" style="display:none"><td colspan="8">'+detail(r)+'</td></tr>';
-  }).join('') || '<tr><td colspan="8" style="padding:24px;color:#6b6b70">No programs match that search.</td></tr>';
-  tb.querySelectorAll('.datarow').forEach(tr=>tr.addEventListener('click',()=>{
-    const dr=tb.querySelector('.detailrow[data-d="'+tr.dataset.i+'"]');
-    const open=dr.style.display!=='none';
-    dr.style.display=open?'none':'table-row';
-    tr.classList.toggle('open',!open);
-  }));
+  tb.innerHTML=rows.map((r,idx)=>{const p=r[tmetric].pct;
+    const cells=p.map(v=>'<td class="pctcell" style="background:'+shade(v)+'">'+(v==null?'<span class="dash">\u2014</span>':rp(v)+'%')+'</td>').join('');
+    const yd=dir(p[3],p[4]),fd=dir(p[0],p[4]),ycl=p[3]==null?'newc':yd,fcl=p[0]==null?'newc':fd;
+    return '<tr class="datarow" data-i="'+idx+'"><td class="prognm"><span class="chev">\u25B6</span> '+r.major+'</td>'+cells+
+      '<td class="delta '+ycl+'"><span class="a">'+arw(p[3]==null?'na':yd)+'</span>'+ppt(p[3],p[4])+'</td>'+
+      '<td class="delta '+fcl+'"><span class="a">'+arw(p[0]==null?'na':fd)+'</span>'+ppt(p[0],p[4])+'</td></tr>'+
+      '<tr class="detailrow" data-d="'+idx+'" style="display:none"><td colspan="8">'+detail(r,tmetric)+'</td></tr>';
+  }).join('')||'<tr><td colspan="8" style="padding:24px;color:#6b6b70">No programs match that search.</td></tr>';
+  tb.querySelectorAll('.datarow').forEach(tr=>tr.addEventListener('click',()=>{const dr=tb.querySelector('.detailrow[data-d="'+tr.dataset.i+'"]');const open=dr.style.display!=='none';dr.style.display=open?'none':'table-row';tr.classList.toggle('open',!open);}));
 }
 document.getElementById('search').addEventListener('input',renderTable);
-document.getElementById('tsort').addEventListener('change',function(){
-  const [k,dr]=this.value.split(':'); sortKey=k; sortDir=+dr; renderTable();
-});
+document.getElementById('tsort').addEventListener('change',function(){const [k,dr]=this.value.split(':');sortKey=k;sortDir=+dr;renderTable();});
 renderTable();
 
-/* ---------- COMPARE ---------- */
-const selected=new Map(); // major -> color idx
-function colorFor(m){return COLORS[[...selected.keys()].indexOf(m)%COLORS.length];}
+/* COMPARE */
+const COLORS=['#c69214','#0d2745','#b9432f','#3f7d5a','#6b4e8a','#2f7d8a','#a8631b','#7a8b3f','#a03a5f','#4a5a6a','#8a6d1b','#356152'];
+const selected=[];
+function colorForIdx(i){return COLORS[i%COLORS.length];}
 function buildOpts(){
   const q=document.getElementById('cmpsearch').value.trim().toLowerCase();
   const list=document.getElementById('optlist');
   list.innerHTML=ROWS.filter(r=>r.major.toLowerCase().includes(q)).map(r=>{
-    const sel=selected.has(r.major);
-    return '<label class="opt '+(sel?'sel':'')+'"><input type="checkbox" data-m="'+r.major.replace(/"/g,'&quot;')+'" '+(sel?'checked':'')+'>'+
-      '<span class="sw" style="background:'+(sel?colorFor(r.major):'#ccc')+'"></span><span class="'+(sel?'on':'')+'">'+r.major+'</span></label>';
+    const avail=has(r,cmetric),sel=selected.indexOf(r.major)>=0,ci=selected.indexOf(r.major);
+    return '<label class="opt '+(sel?'sel':'')+(avail?'':' dis')+'"><input type="checkbox" data-m="'+r.major.replace(/"/g,'&quot;')+'" '+(sel?'checked':'')+(avail?'':' disabled')+'>'+
+      '<span class="sw" style="background:'+(sel?colorForIdx(ci):'#ccc')+'"></span><span class="'+(sel?'on':'')+'">'+r.major+(avail?'':' <span style="color:#b9432f;font-weight:400">(n/a)</span>')+'</span></label>';
   }).join('');
   list.querySelectorAll('input').forEach(cb=>cb.addEventListener('change',()=>{
-    const m=cb.dataset.m.replace(/&quot;/g,'"');
-    if(cb.checked){ if(selected.size<12) selected.set(m,1); else {cb.checked=false;} }
-    else selected.delete(m);
-    buildOpts(); renderCompare();
+    const m=cb.dataset.m.replace(/&quot;/g,'"'),i=selected.indexOf(m);
+    if(cb.checked){if(i<0){if(selected.length<12)selected.push(m);else cb.checked=false;}}else if(i>=0)selected.splice(i,1);
+    buildOpts();renderCompare();
   }));
 }
 let revealN=false;
 function renderCompare(){
   const main=document.getElementById('cmpmain');
-  const sel=[...selected.keys()];
-  if(!sel.length){ main.innerHTML='<div class="cmpempty">Select one or more programs from the list to build a comparison.</div>'; return; }
-  const W=720,H=300,pl=44,pr=16,pt=16,pb=34, iw=W-pl-pr, ih=H-pt-pb;
-  const xf=i=>pl+i/(YEARS.length-1)*iw, yf=v=>pt+(1-v)*ih;
+  const sel=selected.filter(m=>{const r=ROWS.find(x=>x.major===m);return has(r,cmetric);});
+  if(!sel.length){main.innerHTML='<div class="cmpempty">Select one or more programs from the list to build a comparison for the <b>'+META[cmetric].label+'</b> metric.</div>';return;}
+  const W=720,H=300,pl=44,pr=16,pt=16,pb=34,iw=W-pl-pr,ih=H-pt-pb;
+  const xf=i=>pl+i/(YEARS.length-1)*iw,yf=v=>pt+(1-v)*ih;
   let grid='',axis='';
   [0,.25,.5,.75,1].forEach(t=>{const y=yf(t);grid+='<line x1="'+pl+'" y1="'+y+'" x2="'+(W-pr)+'" y2="'+y+'" stroke="#e3ddce"/>';axis+='<text x="'+(pl-8)+'" y="'+(y+3)+'" text-anchor="end" font-size="10" fill="#6b6b70">'+(t*100)+'%</text>';});
   YEARS.forEach((yr,i)=>{axis+='<text x="'+xf(i)+'" y="'+(H-12)+'" text-anchor="middle" font-size="10" fill="#6b6b70">'+yr+'</text>';});
   let lines='';
-  sel.forEach((m,ci)=>{
-    const r=ROWS.find(x=>x.major===m),col=COLORS[ci%COLORS.length];
-    let d='',prev=false,dots='';
-    r.pct.forEach((v,i)=>{if(v==null){prev=false;return;}const X=xf(i),Y=yf(v);d+=(prev?'L':'M')+X.toFixed(1)+' '+Y.toFixed(1)+' ';prev=true;dots+='<circle cx="'+X.toFixed(1)+'" cy="'+Y.toFixed(1)+'" r="3.2" fill="'+col+'"/>';});
-    lines+='<path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="2.4"/>'+dots;
-  });
-  const legend=sel.map((m,ci)=>'<span class="lgi"><span class="sw" style="background:'+COLORS[ci%COLORS.length]+'"></span>'+m+'</span>').join('');
-  // table
+  sel.forEach((m,ci)=>{const r=ROWS.find(x=>x.major===m),col=colorForIdx(ci),p=r[cmetric].pct;let d='',prev=false,dots='';
+    p.forEach((v,i)=>{if(v==null){prev=false;return;}const X=xf(i),Y=yf(v);d+=(prev?'L':'M')+X.toFixed(1)+' '+Y.toFixed(1)+' ';prev=true;dots+='<circle cx="'+X.toFixed(1)+'" cy="'+Y.toFixed(1)+'" r="3.2" fill="'+col+'"/>';});
+    lines+='<path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="2.4"/>'+dots;});
+  const legend=sel.map((m,ci)=>'<span class="lgi"><span class="sw" style="background:'+colorForIdx(ci)+'"></span>'+m+'</span>').join('');
   const head='<tr><th class="nm" style="text-align:left">Program</th>'+YEARS.map(y=>'<th>'+y+'</th>').join('')+'<th>Since 24</th><th>5-yr</th></tr>';
-  const body=sel.map((m,ci)=>{
-    const r=ROWS.find(x=>x.major===m);
-    const cells=r.pct.map((v,i)=>'<td>'+(v==null?'\u2014':rp(v)+'%')+(revealN?'<span class="nsub">N='+(r.n[i]==null?'\u2014':r.n[i])+'</span>':'')+'</td>').join('');
-    const yd=dir(r.pct[3],r.pct[4]),fd=dir(r.pct[0],r.pct[4]);
-    return '<tr><td class="nm"><span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:'+COLORS[ci%COLORS.length]+';margin-right:6px"></span>'+m+'</td>'+cells+
-      '<td class="'+(r.pct[3]==null?'newc':yd)+'">'+ppt(r.pct[3],r.pct[4])+'</td><td class="'+(r.pct[0]==null?'newc':fd)+'">'+ppt(r.pct[0],r.pct[4])+'</td></tr>';
-  }).join('');
-  main.innerHTML='<div class="cmpbar"><button class="revealbtn'+(revealN?' on':'')+'" id="rvn">'+(revealN?'Hide student counts (N)':'Show student counts (N)')+'</button>'+
-      '<span style="font-size:11.5px;color:#6b6b70">'+sel.length+' program'+(sel.length>1?'s':'')+' selected (max 12)</span></div>'+
-    '<div class="chartwrap"><svg viewBox="0 0 '+W+' '+H+'">'+grid+axis+lines+'</svg></div>'+
-    '<div class="cmplegend">'+legend+'</div>'+
+  const body=sel.map((m,ci)=>{const r=ROWS.find(x=>x.major===m),md=r[cmetric],p=md.pct;
+    const cells=p.map((v,i)=>'<td>'+(v==null?'\u2014':rp(v)+'%')+(revealN?'<span class="nsub">N='+(md.n[i]==null?'\u2014':md.n[i])+'</span>':'')+'</td>').join('');
+    const yd=dir(p[3],p[4]),fd=dir(p[0],p[4]);
+    return '<tr><td class="nm"><span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:'+colorForIdx(ci)+';margin-right:6px"></span>'+m+'</td>'+cells+
+      '<td class="'+(p[3]==null?'newc':yd)+'">'+ppt(p[3],p[4])+'</td><td class="'+(p[0]==null?'newc':fd)+'">'+ppt(p[0],p[4])+'</td></tr>';}).join('');
+  main.innerHTML='<div class="cmpbar"><span style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#6b6b70;font-weight:700">'+META[cmetric].label+'</span>'+
+    '<button class="revealbtn'+(revealN?' on':'')+'" id="rvn">'+(revealN?'Hide student counts (N)':'Show student counts (N)')+'</button>'+
+    '<span style="font-size:11.5px;color:#6b6b70">'+sel.length+' shown (max 12)</span></div>'+
+    '<div class="chartwrap"><svg viewBox="0 0 '+W+' '+H+'">'+grid+axis+lines+'</svg></div><div class="cmplegend">'+legend+'</div>'+
     '<table class="cmptable"><thead>'+head+'</thead><tbody>'+body+'</tbody></table>';
   document.getElementById('rvn').addEventListener('click',()=>{revealN=!revealN;renderCompare();});
 }
 document.getElementById('cmpsearch').addEventListener('input',buildOpts);
-document.getElementById('clearsel').addEventListener('click',()=>{selected.clear();buildOpts();renderCompare();});
-buildOpts(); renderCompare();
+document.getElementById('clearsel').addEventListener('click',()=>{selected.length=0;buildOpts();renderCompare();});
+buildOpts();renderCompare();
 </script>
-</body>
-</html>
+</body></html>
